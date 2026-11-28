@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "TG Media Saver (Free)",
+  "version": "1.0.0",
+  "description": "Save videos that are already available in your Telegram Web session.",
+  "permissions": ["downloads"],
+  "host_permissions": ["https://web.telegram.org/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://web.telegram.org/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": { "default_title": "TG Media Saver" }
+}

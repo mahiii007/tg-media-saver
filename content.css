@@ -1,0 +1,28 @@
+#tgms-panel {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  right: 18px;
+  bottom: 18px;
+  color: #17212b;
+  font: 14px/1.4 Arial, sans-serif;
+}
+#tgms-panel *, #tgms-panel *::before, #tgms-panel *::after { box-sizing: border-box; }
+#tgms-panel button { font: inherit; cursor: pointer; }
+#tgms-panel .tgms-toggle {
+  border: 0; border-radius: 22px; padding: 11px 16px;
+  background: #2481cc; color: #fff; box-shadow: 0 3px 14px #0003;
+}
+#tgms-panel .tgms-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 6px; border-radius: 50%; background: #fff3; }
+#tgms-panel .tgms-body {
+  position: absolute; right: 0; bottom: 52px; width: 320px; max-height: 65vh;
+  overflow: auto; padding: 16px; border: 1px solid #d9e0e7; border-radius: 12px;
+  background: #fff; box-shadow: 0 8px 32px #0003;
+}
+#tgms-panel header { display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+#tgms-panel .tgms-close { border: 0; background: transparent; font-size: 22px; color: #667; }
+#tgms-panel .tgms-hint, #tgms-panel .tgms-empty { color: #607080; font-size: 12px; }
+#tgms-panel .tgms-list { padding: 0; margin: 12px 0 0; list-style: none; }
+#tgms-panel .tgms-list li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #edf0f3; }
+#tgms-panel .tgms-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tgms-panel .tgms-list li button { flex: none; border: 0; border-radius: 6px; padding: 6px 9px; background: #e8f3fb; color: #1769aa; }
