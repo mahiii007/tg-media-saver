@@ -10,19 +10,23 @@ GitHub renders Mermaid diagrams directly in Markdown previews. This is the short
 
 ```mermaid
 flowchart TD
-    A[Chrome loads manifest] --> B[Telegram Web matches]
-    B --> C[page-bridge.js starts in page world]
-    B --> D[content.js mounts panel]
-    D --> E[Observer finds loaded video]
-    E --> F[User clicks Download]
-    F --> G{Media URL}
-    G -->|blob| H[Click browser download link]
-    G -->|Telegram stream| I[Page bridge fetches byte ranges]
-    I --> J{Over 350 MiB?}
-    J -->|No| K[Assemble Blob in memory]
-    J -->|Yes| L[Choose file and write chunks to disk]
-    G -->|Other HTTP(S)| M[Chrome downloads fallback]
-    K --> N[Download saved]
+    A["Chrome loads manifest"] --> B["Telegram Web matches"]
+    B --> C["page-bridge.js starts in page world"]
+    B --> D["content.js mounts panel"]
+    D --> E["Observer finds loaded video"]
+    E --> F["User clicks Download"]
+    F --> G{"Media URL type"}
+
+    G -->|Blob URL| H["Click browser download link"]
+    G -->|Telegram stream| I["Page bridge fetches byte ranges"]
+    I --> J{"Over 350 MiB?"}
+
+    J -->|No| K["Assemble Blob in memory"]
+    J -->|Yes| L["Choose file and write chunks to disk"]
+
+    G -->|Other HTTP URLs| M["Chrome downloads fallback"]
+
+    K --> N["Download saved"]
     L --> N
     H --> N
     M --> N
